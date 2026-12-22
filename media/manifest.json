@@ -1,12 +1,12 @@
 {
-  "generated": "2026-11-12T13:02:53-06:00",
-  "notebookDate": "2026-11-12",
+  "generated": "2026-12-21T22:15:07-06:00",
+  "notebookDate": "2026-12-21",
   "note": "Every name, task and note in these clips is invented (Demo/README.md). Each clip loops: it ends on its first picture.",
   "scenes": [
     {
       "id": "notch-open",
       "title": "The notch",
-      "description": "The closed notch with today's counts swells under the pointer, springs open into the Workspace cards, holds, and closes again.",
+      "description": "The closed notch swells under the pointer, springs open into the Workspace cards, holds, and closes again.",
       "appearance": "light",
       "readme": true,
       "width": 2010,
@@ -18,19 +18,19 @@
       "files": {
         "mp4": {
           "path": "notch-open.mp4",
-          "bytes": 438692
+          "bytes": 436793
         },
         "webm": {
           "path": "notch-open.webm",
-          "bytes": 316194
+          "bytes": 307074
         },
         "poster": {
           "path": "notch-open-poster.jpg",
-          "bytes": 203894
+          "bytes": 204589
         },
         "gif": {
           "path": "notch-open.gif",
-          "bytes": 797217
+          "bytes": 783627
         }
       },
       "sourcePixels": [
@@ -42,7 +42,7 @@
     {
       "id": "notch-open-dark",
       "title": "The notch (dark)",
-      "description": "The closed notch with today's counts swells under the pointer, springs open into the Workspace cards, holds, and closes again.",
+      "description": "The closed notch swells under the pointer, springs open into the Workspace cards, holds, and closes again.",
       "appearance": "dark",
       "readme": false,
       "width": 2010,
@@ -54,15 +54,15 @@
       "files": {
         "mp4": {
           "path": "notch-open-dark.mp4",
-          "bytes": 377399
+          "bytes": 368513
         },
         "webm": {
           "path": "notch-open-dark.webm",
-          "bytes": 292595
+          "bytes": 287986
         },
         "poster": {
           "path": "notch-open-dark-poster.jpg",
-          "bytes": 201827
+          "bytes": 202574
         }
       },
       "sourcePixels": [
@@ -86,15 +86,15 @@
       "files": {
         "mp4": {
           "path": "notch-modes.mp4",
-          "bytes": 587010
+          "bytes": 588052
         },
         "webm": {
           "path": "notch-modes.webm",
-          "bytes": 822494
+          "bytes": 825774
         },
         "poster": {
           "path": "notch-modes-poster.jpg",
-          "bytes": 148326
+          "bytes": 149404
         }
       },
       "sourcePixels": [
@@ -118,15 +118,15 @@
       "files": {
         "mp4": {
           "path": "notch-complete.mp4",
-          "bytes": 257032
+          "bytes": 264396
         },
         "webm": {
           "path": "notch-complete.webm",
-          "bytes": 236470
+          "bytes": 236039
         },
         "poster": {
           "path": "notch-complete-poster.jpg",
-          "bytes": 204540
+          "bytes": 205010
         }
       },
       "sourcePixels": [
@@ -150,15 +150,15 @@
       "files": {
         "mp4": {
           "path": "notch-live.mp4",
-          "bytes": 152471
+          "bytes": 131100
         },
         "webm": {
           "path": "notch-live.webm",
-          "bytes": 163649
+          "bytes": 154194
         },
         "poster": {
           "path": "notch-live-poster.jpg",
-          "bytes": 42461
+          "bytes": 42795
         }
       },
       "sourcePixels": [
@@ -182,15 +182,15 @@
       "files": {
         "mp4": {
           "path": "clips.mp4",
-          "bytes": 411064
+          "bytes": 391990
         },
         "webm": {
           "path": "clips.webm",
-          "bytes": 517077
+          "bytes": 499584
         },
         "poster": {
           "path": "clips-poster.jpg",
-          "bytes": 119199
+          "bytes": 118687
         }
       },
       "sourcePixels": [
@@ -214,19 +214,19 @@
       "files": {
         "mp4": {
           "path": "tasks.mp4",
-          "bytes": 1244602
+          "bytes": 1334586
         },
         "webm": {
           "path": "tasks.webm",
-          "bytes": 1607178
+          "bytes": 1701739
         },
         "poster": {
           "path": "tasks-poster.jpg",
-          "bytes": 250470
+          "bytes": 293511
         },
         "gif": {
           "path": "tasks.gif",
-          "bytes": 4010018
+          "bytes": 3988248
         }
       },
       "sourcePixels": [
@@ -250,26 +250,26 @@
       "files": {
         "mp4": {
           "path": "notes.mp4",
-          "bytes": 1309543
+          "bytes": 1410801
         },
         "webm": {
           "path": "notes.webm",
-          "bytes": 1973719
+          "bytes": 2259288
         },
         "poster": {
           "path": "notes-poster.jpg",
-          "bytes": 217570
+          "bytes": 238616
         },
         "gif": {
           "path": "notes.gif",
-          "bytes": 3887200
+          "bytes": 4382805
         }
       },
       "sourcePixels": [
         2480,
         1600
       ],
-      "mp4Crf": 24
+      "mp4Crf": 22
     },
     {
       "id": "themes",
@@ -286,15 +286,15 @@
       "files": {
         "mp4": {
           "path": "themes.mp4",
-          "bytes": 759969
+          "bytes": 858302
         },
         "webm": {
           "path": "themes.webm",
-          "bytes": 921650
+          "bytes": 1015371
         },
         "poster": {
           "path": "themes-poster.jpg",
-          "bytes": 241639
+          "bytes": 284730
         }
       },
       "sourcePixels": [
@@ -318,15 +318,15 @@
       "files": {
         "mp4": {
           "path": "tabs-split.mp4",
-          "bytes": 871381
+          "bytes": 918957
         },
         "webm": {
           "path": "tabs-split.webm",
-          "bytes": 1264057
+          "bytes": 1327778
         },
         "poster": {
           "path": "tabs-split-poster.jpg",
-          "bytes": 326945
+          "bytes": 325672
         }
       },
       "sourcePixels": [
@@ -350,15 +350,15 @@
       "files": {
         "mp4": {
           "path": "agents.mp4",
-          "bytes": 507397
+          "bytes": 495044
         },
         "webm": {
           "path": "agents.webm",
-          "bytes": 380220
+          "bytes": 365672
         },
         "poster": {
           "path": "agents-poster.jpg",
-          "bytes": 59441
+          "bytes": 59796
         }
       },
       "sourcePixels": [
@@ -382,15 +382,15 @@
       "files": {
         "mp4": {
           "path": "iphone.mp4",
-          "bytes": 808780
+          "bytes": 815756
         },
         "webm": {
           "path": "iphone.webm",
-          "bytes": 1235227
+          "bytes": 1268385
         },
         "poster": {
           "path": "iphone-poster.jpg",
-          "bytes": 275187
+          "bytes": 311068
         }
       },
       "sourcePixels": [

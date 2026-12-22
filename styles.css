@@ -626,6 +626,108 @@ a:hover { text-decoration-thickness: var(--focus-width); }
 
 .clip-note-small { font-size: var(--text-small); line-height: var(--lh-small); }
 
+/* How agents work together: the steps beside a task file */
+
+.work-head { margin-bottom: var(--s-48); }
+.work { row-gap: var(--s-48); align-items: start; }
+
+.work-steps {
+  display: grid;
+  gap: var(--s-24);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+}
+
+.work-steps li { max-width: var(--measure); text-wrap: pretty; }
+.work-steps strong { display: block; color: var(--ink); font-weight: var(--weight-strong); }
+
+.paper {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--hairline) solid var(--line);
+  border-radius: var(--r-media);
+  box-shadow: var(--shadow);
+}
+
+.paper figcaption {
+  padding: var(--s-12) var(--s-24);
+  border-bottom: var(--hairline) solid var(--line);
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+  line-height: var(--lh-small);
+  overflow-wrap: anywhere;
+}
+
+.paper pre {
+  margin: 0;
+  padding: var(--s-24);
+  color: var(--ink-muted);
+  font-size: var(--text-small);
+  line-height: var(--lh-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.paper mark {
+  background: none;
+  color: var(--accent);
+  font-weight: var(--weight-strong);
+}
+
+.work-note { margin-top: var(--s-48); }
+
+@media (min-width: 960px) {
+  .work .work-steps { grid-column: 1 / span 5; }
+  .work .paper { grid-column: 7 / -1; }
+}
+
+@media (max-width: 719px) {
+  .paper figcaption { padding-inline: var(--s-16); }
+  .paper pre { padding: var(--s-16); }
+}
+
+/* Evidence: one bar for the share of commits, drawn to scale (82 to 18) */
+
+.share { display: grid; gap: var(--s-12); }
+
+.share-title { color: var(--ink); font-size: var(--text-lede); line-height: var(--lh-lede); }
+
+.share-bar {
+  display: grid;
+  grid-template-columns: 82fr 18fr;
+  height: var(--s-72);
+  overflow: hidden;
+  border-radius: var(--r-media);
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
+}
+
+.share-bar span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: var(--s-16) var(--s-8);
+  line-height: 1.3;
+}
+
+.share-agents { background: var(--dusk); color: #F4EFE6; }
+.share-person { background: var(--ember); color: #23202B; }
+
+.facts { row-gap: var(--s-24); margin-top: var(--s-48); }
+.facts strong { display: block; color: var(--ink); font-size: var(--text-h3); line-height: var(--lh-h3); text-wrap: balance; }
+.facts-note { margin-top: var(--s-48); }
+
+@media (min-width: 720px) {
+  .facts > :first-child { grid-column: 1 / span 6; }
+  .facts > :last-child { grid-column: 7 / -1; }
+}
+
+@media (max-width: 719px) {
+  .share-bar span { padding-inline: var(--s-8) 0; }
+}
+
 /* Files */
 
 .files { row-gap: var(--s-48); align-items: start; }
@@ -669,29 +771,26 @@ a:hover { text-decoration-thickness: var(--focus-width); }
   }
 }
 
-/* Source */
+/* Quickstart and source */
 
 .split-text > p + p,
-.split-text > .steps + p { margin-top: var(--s-24); }
+.split-text > .start-steps + p { margin-top: var(--s-24); }
 
-.steps {
+.start-steps {
   display: grid;
-  gap: var(--s-16);
-  margin-block: var(--s-32);
-  padding-left: var(--s-24);
-  color: var(--ink-muted);
+  gap: var(--s-32);
+  margin-block: var(--s-48);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
 }
 
-.steps li { padding-left: var(--s-4); }
-.steps li::marker { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
-
-.steps code {
-  display: block;
-  margin-top: var(--s-4);
-  color: var(--ink);
-  font-size: var(--text-small);
-  line-height: var(--lh-small);
-}
+.start-steps li { min-width: 0; counter-increment: step; }
+.start-steps h3::before { content: counter(step) ". "; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.start-steps p { margin-block: var(--s-4) var(--s-12); }
+.start-steps .command { align-items: flex-start; }
+.start-steps .command-text { padding-block: calc((var(--s-48) - 2 * var(--s-4) - 2 * var(--hairline) - var(--lh-small) * var(--text-small)) / 2); }
+.split-text p > code { color: var(--ink); font-size: var(--text-small); overflow-wrap: anywhere; }
 
 .split-text > .source-action { margin-top: var(--s-32); }
 
