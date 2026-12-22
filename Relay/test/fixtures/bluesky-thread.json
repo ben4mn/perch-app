@@ -1,0 +1,32 @@
+{
+  "thread": {
+    "$type": "app.bsky.feed.defs#threadViewPost",
+    "post": {
+      "uri": "at://did:plc:sample1/app.bsky.feed.post/3sample00001",
+      "author": { "did": "did:plc:sample1", "handle": "sample.bsky.social", "displayName": "Sample Writer", "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:sample1/abc@jpeg" },
+      "record": { "$type": "app.bsky.feed.post", "text": "Notes on keeping a garden journal, in three posts.", "createdAt": "2026-11-24T15:00:00.000Z" },
+      "embed": {
+        "$type": "app.bsky.embed.images#view",
+        "images": [{ "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:sample1/one@jpeg", "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:sample1/one@jpeg", "alt": "Raised beds in November" }]
+      }
+    },
+    "replies": [
+      {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": { "author": { "did": "did:plc:other", "handle": "other.bsky.social" }, "record": { "text": "Love this", "createdAt": "2026-11-24T15:00:30.000Z" } },
+        "replies": []
+      },
+      {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": { "author": { "did": "did:plc:sample1", "handle": "sample.bsky.social" }, "record": { "text": "Second: write the date first.", "createdAt": "2026-11-24T15:01:00.000Z" } },
+        "replies": [
+          {
+            "$type": "app.bsky.feed.defs#threadViewPost",
+            "post": { "author": { "did": "did:plc:sample1", "handle": "sample.bsky.social" }, "record": { "text": "Third: photos beat words.", "createdAt": "2026-11-24T15:02:00.000Z" } },
+            "replies": []
+          }
+        ]
+      }
+    ]
+  }
+}

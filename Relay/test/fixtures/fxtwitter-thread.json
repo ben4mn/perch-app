@@ -1,0 +1,28 @@
+{
+  "code": 200,
+  "status": {
+    "id": "1900000000000000001",
+    "url": "https://x.com/sample_dev/status/1900000000000000001",
+    "text": "Three things I learned shipping a notes app this year. A thread.",
+    "raw_text": { "text": "Three things I learned shipping a notes app this year. A thread.", "facets": [] },
+    "created_at": "Tue Nov 24 15:00:00 +0000 2026",
+    "created_timestamp": 1795532400,
+    "author": { "id": "42", "name": "Sample Dev", "screen_name": "sample_dev", "avatar_url": "https://pbs.twimg.com/profile_images/1/avatar_normal.jpg" },
+    "replying_to": null,
+    "quote": {
+      "text": "Plain Markdown files are the best database.",
+      "author": { "id": "7", "name": "Other Person", "screen_name": "Other_Person" }
+    },
+    "media": {
+      "photos": [{ "type": "photo", "url": "https://pbs.twimg.com/media/SampleA.jpg", "width": 1200, "height": 675 }],
+      "all": [{ "type": "photo", "url": "https://pbs.twimg.com/media/SampleA.jpg" }]
+    }
+  },
+  "thread": [
+    { "id": "1900000000000000001", "text": "Three things I learned shipping a notes app this year. A thread.", "created_timestamp": 1795532400, "author": { "id": "42", "screen_name": "sample_dev" } },
+    { "id": "1900000000000000003", "text": "2. Sync is the product.", "created_timestamp": 1795532520, "author": { "id": "42", "screen_name": "sample_dev" } },
+    { "id": "1900000000000000002", "text": "1. Files beat formats.", "created_timestamp": 1795532460, "author": { "id": "42", "screen_name": "sample_dev" } },
+    { "id": "1900000000000000009", "text": "Great thread!", "created_timestamp": 1795532500, "author": { "id": "99", "screen_name": "someone_else" } }
+  ],
+  "author": { "id": "42", "screen_name": "sample_dev" }
+}

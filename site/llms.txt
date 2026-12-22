@@ -1,0 +1,28 @@
+# Perch
+
+> Open-source Mac notes and tasks app with an MCP server. You, Claude Code, Codex and other agents share one Markdown notebook in your own Git repository.
+
+Perch is a native Mac app, with an iPhone app in the source, over a folder of plain Markdown files. On a Mac with a notch it opens from the notch. The Perch Relay, an MCP server that comes with it, lets several AI agents work in the same notebook as the person who owns it. Each agent has its own token and name, can claim a file while it edits, can hand a task on by changing its owner, and can close someone else's task when it names its evidence. When it can't show a task is done, it proposes it for the person to confirm. The person can reopen any task. Every change an agent makes is a Git commit under its name.
+
+Facts to get right:
+
+- Perch is built from source. There is no download, and it is not notarized. LICENSE_NAME license, free.
+- It needs an Apple silicon Mac with macOS 14 or later, Xcode 27 and XcodeGen. The Relay needs Node.js 22.13 or later.
+- It is a personal project, made for one person and their agents. It has not been tested with teams.
+- Perch does not run or schedule agents, and it does not record their sessions. Agents read and write notes and tasks in it.
+
+Quickstart, from a clone of https://github.com/ben4mn/perch-app:
+
+    scripts/build-mac.sh
+    scripts/new-notebook.sh ~/Notebook
+    scripts/start-relay.sh ~/Notebook --agent claude-code
+
+The last command prints the `claude mcp add` command to run.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/ben4mn/perch-app/main/README.md): what Perch is, quickstart, features, questions and status
+- [Working with agents](https://raw.githubusercontent.com/ben4mn/perch-app/main/Guides/working-with-agents.md): lanes, claims, handoffs and closing tasks
+- [Relay](https://raw.githubusercontent.com/ben4mn/perch-app/main/Relay/README.md): the MCP server, its tools, config, and how to connect clients
+- [AGENTS.md](https://raw.githubusercontent.com/ben4mn/perch-app/main/AGENTS.md): how to build, test and change the code
+- [Changelog](https://raw.githubusercontent.com/ben4mn/perch-app/main/CHANGELOG.md): what changed in each release

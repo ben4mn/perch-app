@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perch: Mac notes and tasks your AI agents can share</title>
+<meta name="description" content="Open-source Mac notes and tasks app with an MCP server. You, Claude Code, Codex and other agents share one Markdown notebook in your own Git repository.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1922" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://ben4mn.github.io/perch-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Perch">
+<meta property="og:title" content="Perch: Mac notes and tasks your AI agents can share">
+<meta property="og:description" content="Open-source Mac notes and tasks app with an MCP server. You, Claude Code, Codex and other agents share one Markdown notebook in your own Git repository.">
+<meta property="og:url" content="https://ben4mn.github.io/perch-app/">
+<meta property="og:image" content="https://ben4mn.github.io/perch-app/assets/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Perch: Mac notes and tasks your AI agents can share. Below, the open notch with today's tasks, a notepad and two agents at work.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Perch: Mac notes and tasks your AI agents can share">
+<meta name="twitter:description" content="Open-source Mac notes and tasks app with an MCP server. You, Claude Code, Codex and other agents share one Markdown notebook in your own Git repository.">
+<meta name="twitter:image" content="https://ben4mn.github.io/perch-app/assets/social.png">
+<meta name="twitter:image:alt" content="Perch: Mac notes and tasks your AI agents can share. Below, the open notch with today's tasks, a notepad and two agents at work.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&amp;display=swap">
+<link rel="preload" as="image" href="media/notch-open-poster.jpg" media="(prefers-color-scheme: light)" fetchpriority="high">
+<link rel="preload" as="image" href="media/notch-open-dark-poster.jpg" media="(prefers-color-scheme: dark)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Perch",
+  "description": "Open-source Mac notes and tasks app with an MCP server. You, Claude Code, Codex and other agents share one Markdown notebook in your own Git repository.",
+  "url": "https://ben4mn.github.io/perch-app/",
+  "image": "https://ben4mn.github.io/perch-app/assets/social.png",
+  "screenshot": "https://ben4mn.github.io/perch-app/media/notch-open-poster.jpg",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "macOS 14 or later, Apple silicon",
+  "softwareRequirements": "Built from source with Xcode 27",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/ben4mn/perch-app/blob/main/LICENSE",
+  "sameAs": "https://github.com/ben4mn/perch-app",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<noscript><style>.clip-toggle, .command-copy { display: none; }</style></noscript>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <nav class="notch" aria-label="Sections">
+    <span class="notch-shape" aria-hidden="true"></span>
+    <a class="notch-mark" href="#top" aria-label="Perch, back to the top">
+      <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+        <rect class="mark-tile" width="1000" height="1000" rx="225"/>
+        <path class="mark-letter" d="M290 738V310A118 118 0 0 1 408 192H548A190 190 0 0 1 548 572H440V738A75 75 0 0 1 290 738Z"/>
+        <rect class="mark-hole" x="432" y="324" width="196" height="116" rx="58"/>
+        <circle class="mark-light" cx="480" cy="382" r="17"/>
+      </svg>
+    </a>
+    <ul class="notch-links">
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#evidence">In use</a></li>
+      <li><a href="#notch">Notch</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#start">Quickstart</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap grid">
+      <h1 class="hero-title" id="hero-title">Mac notes and tasks your AI agents can share.</h1>
+      <p class="lede">One notebook for you, Claude Code, Codex and any other MCP agent. They read the same notes, work from the same task list, and put their own name on every change. It is all plain Markdown in a Git repository you own, and it lives in your Mac's notch.</p>
+      <div class="hero-actions">
+        <a class="button" href="https://github.com/ben4mn/perch-app">Get the source</a>
+        <div class="command">
+          <code class="command-text" id="clone-command">git clone https://github.com/<wbr>ben4mn/perch-app.git</code>
+          <button class="command-copy" type="button" data-copy="clone-command" aria-label="Copy the command">
+            <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+            <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </div>
+        <p class="small">Free and open source. There is no download: you build it on an Apple silicon Mac with Xcode 27.</p>
+        <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+      </div>
+      <figure class="clip clip-wide hero-clip">
+        <div class="frame frame-bezel">
+          <div class="screen screen-notch">
+            <video class="clip-video ratio-notch" muted loop playsinline preload="none" width="2010" height="760"
+              data-eager data-title="The notch"
+              data-poster="media/notch-open-poster.jpg" data-poster-dark="media/notch-open-dark-poster.jpg"
+              aria-label="The closed notch swells under the pointer, springs open into the Workspace cards, holds, and closes again.">
+              <source src="media/notch-open.mp4" data-src-dark="media/notch-open-dark.mp4" type="video/mp4">
+            </video>
+            <noscript><picture><source srcset="media/notch-open-dark-poster.jpg" media="(prefers-color-scheme: dark)"><img class="clip-still" src="media/notch-open-poster.jpg" width="2010" height="760" alt="The Perch notch open on a Mac desktop, showing today's tasks, a notepad and the agents in the notebook."></picture></noscript>
+          </div>
+        </div>
+        <button class="clip-toggle" type="button" aria-label="Play the clip: The notch">
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+          <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+        </button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="agents" aria-labelledby="agents-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="agents-title">Agents forget. The notebook doesn't.</h2>
+        <div class="split-text">
+          <p>A new session knows little of the last one, and what one agent learned often stays in its own chat. With Perch, they all work in the notebook you already keep. One agent's finding is there for the next one, and for you.</p>
+          <p>It runs through the Perch Relay, a small MCP server that comes with the app and runs on your own machine.</p>
+        </div>
+      </div>
+      <figure class="clip clip-wide">
+        <div class="frame frame-bezel">
+          <div class="screen screen-notch">
+            <video class="clip-video ratio-notch" muted loop playsinline preload="none" width="2010" height="760"
+              data-title="Agents in the notebook" data-poster="media/agents-poster.jpg"
+              aria-label="An agent asks from the closed notch whether a task is done, and the open notch shows who is here and what waits to be ticked.">
+              <source src="media/agents.mp4" type="video/mp4">
+            </video>
+            <noscript><img class="clip-still" src="media/agents-poster.jpg" width="2010" height="760" alt="The open notch, showing the agents in the notebook and a task waiting to be ticked." loading="lazy"></noscript>
+          </div>
+        </div>
+        <button class="clip-toggle" type="button" aria-label="Play the clip: Agents in the notebook">
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+          <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+        </button>
+        <figcaption class="clip-note clip-note-small">An agent asks from the closed notch whether a task is done, and the open notch shows who is here and what waits to be ticked.</figcaption>
+      </figure>
+
+      <div class="block">
+        <div class="split work-head grid">
+          <h3 class="split-head">How they work together</h3>
+          <p class="split-text">The task file here is from the demo notebook, where every name is invented. Nell hands a job to Claude, and Claude answers in the task's own log, saying what is left for her.</p>
+        </div>
+        <div class="work grid">
+          <ol class="work-steps">
+            <li><strong>Start here.</strong> An agent first reads how the notebook is laid out, and the rules you wrote for it.</li>
+            <li><strong>Lanes.</strong> Each agent has a line saying what it is for. The others can see it, so they know who to hand work to.</li>
+            <li><strong>Claims.</strong> An agent marks a file while it works on it, and the others' writes to that file are refused until it is done.</li>
+            <li><strong>Handoffs.</strong> A task has one owner, a person or an agent. Change the owner, and write the next step in the log.</li>
+            <li><strong>Close with evidence, or propose.</strong> An agent closes your task only when it can say what it saw, where and when. When it can't, it proposes, and you tick it or keep it open.</li>
+            <li><strong>Changes by name.</strong> Every change is a Git commit under the agent's name, so you can trace it and undo it.</li>
+          </ol>
+          <figure class="paper">
+            <figcaption>Studio/Tasks/Collate the snag list from the Okafor site visit t8rj4w6m.md</figcaption>
+            <pre tabindex="0" aria-label="A task file from the demo notebook"><code>---
+id: t8rj4w6m
+title: Collate the snag list from the Okafor site visit
+status: open
+<mark>owner: claude</mark>
+due: 2026-11-12
+priority: 3
+labels: [okafor]
+created: 2026-11-10
+---
+From the notes in [[2026-11-10 Okafor site visit]]. One list, grouped by trade, with photos referenced by number.
+
+## Activity
+
+- 2026-11-11 <mark>@me</mark>: Can you pull these together into one list for Tomas? Group by trade.
+- 2026-11-12 <mark>@claude</mark>: Started. Eleven items so far, three need a photo number from you.</code></pre>
+          </figure>
+        </div>
+        <p class="work-note">What the agent saw goes in the task's log, and you can reopen anything it closed. If you would rather confirm every task that isn't the agent's own, that is one setting in the Relay. <a href="https://github.com/ben4mn/perch-app/blob/main/Guides/working-with-agents.md">Read the guide to working with agents</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="evidence-title">Six weeks in one real notebook</h2>
+        <p class="split-text">Perch began as an app for the notch. It became the memory and task list that one person and several AI agents share. These are counts from the maker's own notebook, from 10 November to 21 December 2026.</p>
+      </div>
+      <figure class="share">
+        <figcaption class="share-title">1,325 commits: 1,087 by five agent identities, 238 under the person's name</figcaption>
+        <div class="share-bar" aria-hidden="true"><span class="share-agents">Agents 82%</span><span class="share-person">Person 18%</span></div>
+      </figure>
+      <div class="facts grid">
+        <p><strong>130 tasks tracked, 82 completed.</strong> Tasks imported from another app are left out.</p>
+        <p><strong>39 of those 82 were proposed as done by an agent.</strong> The person confirmed each one. For most of these weeks, agents could only propose. Closing with evidence came near the end.</p>
+      </div>
+      <p class="facts-note">Commits are saves, not effort. Merges, and the service that files saved links, are left out, and some of the person's commits may be an agent using Git directly. Nobody measured time saved, and this is one notebook, not a study. To count your own, run <a href="https://github.com/ben4mn/perch-app/blob/main/scripts/notebook-stats.py">scripts/notebook-stats.py</a>. It prints totals, never a title or a name.</p>
+    </div>
+  </section>
+
+  <section class="section" id="notch" aria-labelledby="notch-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="notch-title">Today, under the pointer</h2>
+        <p class="split-text">Closed, it is only the notch. Hover and it opens: today's tasks, a notepad for the thing you just thought of, and what your agents are doing. Press Option-N from any app to add a task without leaving your work.</p>
+      </div>
+      <figure class="clip clip-wide">
+        <div class="frame frame-bezel">
+          <div class="screen screen-notch">
+            <video class="clip-video ratio-notch" muted loop playsinline preload="none" width="2010" height="760"
+              data-title="Notch modes" data-poster="media/notch-modes-poster.jpg"
+              aria-label="The open notch moving through its four modes: Workspace, Week, Insights and Clips.">
+              <source src="media/notch-modes.mp4" type="video/mp4">
+            </video>
+            <noscript><img class="clip-still" src="media/notch-modes-poster.jpg" width="2010" height="760" alt="The open notch moving through its four modes: Workspace, Week, Insights and Clips." loading="lazy"></noscript>
+          </div>
+        </div>
+        <button class="clip-toggle" type="button" aria-label="Play the clip: Notch modes">
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+          <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+        </button>
+        <figcaption class="clip-note">Week shows the next seven days. Insights shows what you finished and when. Clips keeps what you copied. A focus timer can run beside the notch too, once you turn it on in Settings.</figcaption>
+      </figure>
+
+      <div class="block">
+        <div class="split grid">
+          <h3 class="split-head">Done is one click</h3>
+          <p class="split-text">Tick a task where you see it. The change is written to the task's file and committed with the rest.</p>
+        </div>
+        <figure class="clip clip-wide">
+          <div class="frame frame-bezel">
+            <div class="screen screen-notch">
+              <video class="clip-video ratio-notch" muted loop playsinline preload="none" width="2010" height="760"
+                data-title="Ticking a task in the notch" data-poster="media/notch-complete-poster.jpg"
+                aria-label="Two of today's tasks ticked from the open notch: the circle fills, the tick draws on, the title is struck through, and the row makes way for the next.">
+                <source src="media/notch-complete.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/notch-complete-poster.jpg" width="2010" height="760" alt="Two of today's tasks ticked from the open notch." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: Ticking a task in the notch">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+
+      <div class="block">
+        <div class="split grid">
+          <h3 class="split-head">It asks quietly</h3>
+          <p class="split-text">A reminder or a question from an agent hangs below the notch with two answers. Nothing takes over your screen.</p>
+        </div>
+        <figure class="clip clip-wide">
+          <div class="frame frame-bezel">
+            <div class="screen screen-strip">
+              <video class="clip-video ratio-strip" muted loop playsinline preload="none" width="2010" height="300"
+                data-title="The closed notch at work" data-poster="media/notch-live-poster.jpg"
+                aria-label="The closed notch carrying things without opening: a reminder drops out of it, then an agent's question, then the focus timer rides beside it.">
+                <source src="media/notch-live.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/notch-live-poster.jpg" width="2010" height="300" alt="An agent's question hanging below the closed notch, with Later and Mark done." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: The closed notch at work">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="clips" aria-labelledby="clips-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="clips-title">The last day of your clipboard</h2>
+        <p class="split-text">Clips keeps what you copied, your screenshots, and files you drop on the notch. Click one to copy it again, or drag it out. It stays in memory only, nothing is kept longer than 24 hours, and items from password managers are skipped.</p>
+      </div>
+      <figure class="clip clip-wide">
+        <div class="frame frame-bezel">
+          <div class="screen screen-notch">
+            <video class="clip-video ratio-notch" muted loop playsinline preload="none" width="2010" height="760"
+              data-title="Clips" data-poster="media/clips-poster.jpg"
+              aria-label="The Clips pane in the notch: everything copied lately, then each kind on its own (text, links, pictures, files), and a card under the pointer.">
+              <source src="media/clips.mp4" type="video/mp4">
+            </video>
+            <noscript><img class="clip-still" src="media/clips-poster.jpg" width="2010" height="760" alt="The Clips pane in the notch, with everything copied lately." loading="lazy"></noscript>
+          </div>
+        </div>
+        <button class="clip-toggle" type="button" aria-label="Play the clip: Clips">
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+          <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+        </button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="tasks" aria-labelledby="tasks-title">
+    <div class="wrap">
+      <div class="side grid">
+        <div class="side-text">
+          <h2 id="tasks-title">Tasks are files</h2>
+          <p>Each task is a Markdown file with its dates, its owner and its notes. Because they are files, they sync with Git, they outlive the app, and anything can read them.</p>
+          <p>Perch shows them as Today, Upcoming, a list, a calendar, a board, and Done. Type "Call the vet tomorrow 5pm #Personal" and it picks out the date, the time and the area, and shows you what it found.</p>
+        </div>
+        <figure class="clip side-clip">
+          <div class="frame frame-window">
+            <div class="screen">
+              <video class="clip-video ratio-window" muted loop playsinline preload="none" width="1920" height="1238"
+                data-title="Tasks" data-poster="media/tasks-poster.jpg"
+                aria-label="The main window on the demo notebook, through Today, Upcoming, List, Calendar and Board.">
+                <source src="media/tasks.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/tasks-poster.jpg" width="1920" height="1238" alt="The main window on the demo notebook, showing Today." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: Tasks">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="notes" aria-labelledby="notes-title">
+    <div class="wrap">
+      <div class="side grid">
+        <div class="side-text">
+          <h2 id="notes-title">Notes that draw what you wrote</h2>
+          <p>Write Markdown and read it properly set: tables, code, formulas, diagrams, sheet music, boards and whiteboards. Edit beside the preview, or just read.</p>
+          <p>Double brackets link one note to another, and the links follow when you rename a note. Search looks through the whole notebook as you type, and Recent shows what was edited last, by your agents too.</p>
+        </div>
+        <figure class="clip side-clip">
+          <div class="frame frame-window">
+            <div class="screen">
+              <video class="clip-video ratio-window" muted loop playsinline preload="none" width="1920" height="1238"
+                data-title="Notes" data-poster="media/notes-poster.jpg"
+                aria-label="A client note in the reader with its drawing and tables, a note edited beside its preview, a tune written in ABC, and a whiteboard sketch.">
+                <source src="media/notes.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/notes-poster.jpg" width="1920" height="1238" alt="A client note in the reader, with its drawing and tables." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: Notes">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+
+      <div class="block side grid">
+        <div class="side-text">
+          <h3>Themes</h3>
+          <p>Perch comes with light and dark themes, and every color can be changed.</p>
+        </div>
+        <figure class="clip side-clip">
+          <div class="frame frame-window">
+            <div class="screen">
+              <video class="clip-video ratio-window" muted loop playsinline preload="none" width="1920" height="1238"
+                data-title="Themes" data-poster="media/themes-poster.jpg"
+                aria-label="The Today view crossfading through five of the built-in themes, light and dark.">
+                <source src="media/themes.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/themes-poster.jpg" width="1920" height="1238" alt="The Today view in one of the built-in themes." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: Themes">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+
+      <div class="block side grid">
+        <div class="side-text">
+          <h3>Tabs and split view</h3>
+          <p>Open notes and task views in tabs, or two side by side. This is an experiment you can turn on in Settings.</p>
+        </div>
+        <figure class="clip side-clip">
+          <div class="frame frame-window">
+            <div class="screen">
+              <video class="clip-video ratio-window" muted loop playsinline preload="none" width="1920" height="1238"
+                data-title="Tabs and split view" data-poster="media/tabs-split-poster.jpg"
+                aria-label="Today in one tab, a note opened in a second tab, then the calendar opened beside the note.">
+                <source src="media/tabs-split.mp4" type="video/mp4">
+              </video>
+              <noscript><img class="clip-still" src="media/tabs-split-poster.jpg" width="1920" height="1238" alt="Two tabs, with a note and the calendar side by side." loading="lazy"></noscript>
+            </div>
+          </div>
+          <button class="clip-toggle" type="button" aria-label="Play the clip: Tabs and split view">
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5h3v13H7zM14 5.5h3v13h-3z"/></svg>
+            <span class="clip-toggle-label"><span class="label-play">Play</span><span class="label-pause">Pause</span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="files" aria-labelledby="files-title">
+    <div class="wrap">
+      <div class="files grid">
+        <div class="files-text">
+          <h2 id="files-title">Plain files in a repository you own</h2>
+          <p>A Perch notebook is a folder. Notes are Markdown. Each area has a Tasks folder of Markdown files. Boards and whiteboards are in open formats. If the folder is a Git repository, Perch commits as you work and pushes to its remote. There is no Perch account and no hosted Perch service.</p>
+        </div>
+        <div class="tree" role="group" aria-label="Some of the files in the demo notebook">
+          <ul>
+            <li class="is-folder">notebook/
+              <ul>
+                <li class="is-folder">Daily/</li>
+                <li class="is-folder">Home/</li>
+                <li class="is-folder">Learning/</li>
+                <li class="is-folder">Studio/
+                  <ul>
+                    <li class="is-folder">Clients/
+                      <ul>
+                        <li>Okafor garden room.md</li>
+                      </ul>
+                    </li>
+                    <li class="is-folder">Tasks/
+                      <ul>
+                        <li>Renew the van insurance t8nd4x7v.md</li>
+                        <li>Weekly check-in with Tomas t9bk2y6r.md</li>
+                      </ul>
+                    </li>
+                    <li>Lindqvist floor plan.excalidraw</li>
+                    <li>Studio board.kanban.md</li>
+                    <li>Suppliers.md</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="start-title">Quickstart</h2>
+        <div class="split-text">
+          <p>You need an Apple silicon Mac with macOS 14 or later, Xcode 27, XcodeGen, and Node.js 22.13 or later for the Relay. You don't need an Apple developer account.</p>
+          <ol class="start-steps">
+          <li>
+            <h3>Build Perch</h3>
+            <p>This builds the app, puts it in ~/Applications and opens it. The first build takes a few minutes.</p>
+            <div class="command">
+              <code class="command-text" id="cmd-build">git clone https://github.com/<wbr>ben4mn/perch-app.git perch &amp;&amp; cd perch &amp;&amp; scripts/build-mac.sh</code>
+              <button class="command-copy" type="button" data-copy="cmd-build" aria-label="Copy the command">
+                <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+                <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+            </div>
+          </li>
+          <li>
+            <h3>Make a notebook</h3>
+            <p>The starter comes with a start-here page for agents. In Perch, choose Open a notebook folder and pick it. A folder of Markdown you already have works too, and the Relay needs it to be a Git repository.</p>
+            <div class="command">
+              <code class="command-text" id="cmd-notebook">scripts/new-notebook.sh ~/Notebook</code>
+              <button class="command-copy" type="button" data-copy="cmd-notebook" aria-label="Copy the command">
+                <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+                <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+            </div>
+          </li>
+          <li>
+            <h3>Let an agent in</h3>
+            <p>This starts the Relay on your Mac and prints the command that connects Claude Code. Codex connects through the bridge in the Relay's folder.</p>
+            <div class="command">
+              <code class="command-text" id="cmd-relay">scripts/start-relay.sh ~/Notebook --agent claude-code</code>
+              <button class="command-copy" type="button" data-copy="cmd-relay" aria-label="Copy the command">
+                <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+                <svg class="icon icon-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+            </div>
+          </li>
+          </ol>
+          <p>Only want to look around? <code>scripts/demo-notebook.sh ~/Perch-Demo</code> writes the demo notebook you see on this page, with its dates moved to today.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="source" aria-labelledby="source-title">
+    <div class="wrap">
+      <div class="split grid">
+        <h2 class="split-head" id="source-title">Open source, and meant to be changed</h2>
+        <div class="split-text">
+          <p>Perch is one person's app, published so you can make it yours. The repository carries what a coding agent needs: how the code is laid out, how to build and test it, and what was learned the hard way. Open it in Claude Code and ask for a change.</p>
+          <p>It is a personal project, shared as it is. It is not notarized and there is no download. The iPhone app is in the source too, with fewer features than the Mac app, and putting it on a phone needs your own Apple team.</p>
+          <p class="source-action"><a class="button" href="https://github.com/ben4mn/perch-app">Get the source</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p class="foot-note">Every name and detail in the demo notebook is invented.</p>
+    <p>LICENSE_NAME license</p>
+    <p><a href="https://github.com/ben4mn/perch-app">Source on GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

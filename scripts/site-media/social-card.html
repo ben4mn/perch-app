@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- The picture shown when the site is shared (site/assets/social.png, 1200 x 630), made from the demo
+     notebook's notch clip. To make it again, after scripts/site-media.sh, from the top of the repository:
+
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+         --allow-file-access-from-files --window-size=1200,630 --virtual-time-budget=5000 \
+         --screenshot="$PWD/site/assets/social.png" "file://$PWD/scripts/site-media/social-card.html"
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Perch social card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&amp;display=block">
+<style>
+  * { box-sizing: border-box; }
+  body { position: relative; width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #F6F1EA; color: #23202B; }
+  .brand { position: absolute; top: 44px; left: 64px; display: flex; align-items: center; gap: 14px; font: 600 28px/1 system-ui, sans-serif; }
+  .brand svg { width: 44px; height: 44px; }
+  h1 { position: absolute; top: 104px; left: 64px; margin: 0; width: 1060px; font: 400 68px/1.04 Newsreader, Georgia, serif; text-wrap: balance; }
+  .screen { position: absolute; top: 278px; left: 64px; width: 1072px; height: 420px; padding: 6px; overflow: hidden; background: #0E0D12; border-radius: 18px; }
+  .screen img { display: block; width: 1060px; border-radius: 12px; }
+</style>
+</head>
+<body>
+  <div class="brand"><svg viewBox="0 0 1000 1000"><rect width="1000" height="1000" rx="225" fill="#55506A"/><path d="M290 738V310A118 118 0 0 1 408 192H548A190 190 0 0 1 548 572H440V738A75 75 0 0 1 290 738Z" fill="#F4EFE6"/><rect x="432" y="324" width="196" height="116" rx="58" fill="#0E0D12"/><circle cx="480" cy="382" r="17" fill="#E8B58A"/></svg>Perch</div>
+  <h1>Mac notes and tasks your AI agents can share</h1>
+  <div class="screen"><img src="../../site/media/notch-open-poster.jpg" alt=""></div>
+</body>
+</html>

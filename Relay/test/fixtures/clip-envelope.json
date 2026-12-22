@@ -1,0 +1,11 @@
+{
+  "envelope_id": "6F1D2C3B-8A4E-4F0B-9C7D-1E2F3A4B5C6D",
+  "url": "https://www.threads.com/@example/post/ABC123xyz",
+  "note": "Worth reading later",
+  "area": "personal",
+  "saved_at": "2026-11-24T15:31:00-06:00",
+  "saved_from": "iphone-share",
+  "media": [
+    { "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08", "mime": "image/jpeg", "bytes": 4 }
+  ]
+}

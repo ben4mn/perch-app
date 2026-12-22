@@ -1,0 +1,288 @@
+{
+  "about": "Shared link rules for the Perch apps and the Relay. Two identical copies: Tests/PerchKitTests/Fixtures/link-rules.json and Relay/test/fixtures/link-rules.json. See docs/roadmap-0.3.0.md, section 6.",
+  "notebook": {
+    "Projects/Alpha.md": "---\naliases:\n  - Project A\n---\n# Alpha\n\nSee [[Beta]] and [[Shared/Gamma|the gamma note]].\n",
+    "Projects/Beta.md": "Back to [[alpha]].\n\n| Link | Note |\n|---|---|\n| [[Alpha\\|first]] | x |\n\n`[[Not A Link]]`\n",
+    "Shared/Gamma.md": "Links to [[Project A]], [[Alpha#Goals]] and [[Projects/Beta.md]].\n",
+    "Shared/Plan.md": "| Step | Note |\n|---|---|\n| Read | [[Beta]] |\n",
+    "Notes/Vision.md": "Lowercase vision.\n",
+    "Archive/VISION.md": "Uppercase vision.\n",
+    "Archive/Index.md": "Same folder: [[Vision]]. Gone: [[Missing Note]].\n",
+    "Inbox.md": "Two of these: [[Vision]]. A folder: [[Projects]]. A path: [the beta doc](Projects/Beta.md). A site: [site](https://example.com/Projects/Beta.md).\n",
+    ".trash/2026-12-01 120000 me/Projects/Alpha.md": "An old Alpha that links [[Beta]].\n",
+    ".perch/features.json": "{\"trash\": true}\n"
+  },
+  "parse": [
+    {
+      "text": "a [[One]] b [[Two|label]]",
+      "links": [
+        {
+          "target": "One",
+          "label": null
+        },
+        {
+          "target": "Two",
+          "label": "label"
+        }
+      ]
+    },
+    {
+      "text": "| [[Three\\|shown]] | x |",
+      "links": [
+        {
+          "target": "Three",
+          "label": "shown"
+        }
+      ]
+    },
+    {
+      "text": "`[[Code]]` and\n```\n[[Fenced]]\n```\n[[Real]]",
+      "links": [
+        {
+          "target": "Real",
+          "label": null
+        }
+      ]
+    },
+    {
+      "text": "[[Four#Heading|text]]",
+      "links": [
+        {
+          "target": "Four#Heading",
+          "label": "text"
+        }
+      ]
+    },
+    {
+      "text": "[[  Spaced  ]] and [[Five \\| spaced label ]]",
+      "links": [
+        {
+          "target": "Spaced",
+          "label": null
+        },
+        {
+          "target": "Five",
+          "label": "spaced label"
+        }
+      ]
+    },
+    {
+      "text": "[[]] and [[a\nb]]",
+      "links": []
+    }
+  ],
+  "resolve": [
+    {
+      "from": "Inbox.md",
+      "target": "Alpha",
+      "expect": {
+        "note": "Projects/Alpha.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "alpha",
+      "expect": {
+        "note": "Projects/Alpha.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Project A",
+      "expect": {
+        "note": "Projects/Alpha.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "project a",
+      "expect": {
+        "note": "Projects/Alpha.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Projects/Beta",
+      "expect": {
+        "note": "Projects/Beta.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Projects/Beta.md",
+      "expect": {
+        "note": "Projects/Beta.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Alpha#Goals",
+      "expect": {
+        "note": "Projects/Alpha.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Vision",
+      "expect": {
+        "ambiguous": [
+          "Archive/VISION.md",
+          "Notes/Vision.md"
+        ]
+      }
+    },
+    {
+      "from": "Archive/Index.md",
+      "target": "Vision",
+      "expect": {
+        "note": "Archive/VISION.md"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Projects",
+      "expect": {
+        "folder": "Projects"
+      }
+    },
+    {
+      "from": "Inbox.md",
+      "target": "Missing Note",
+      "expect": "missing"
+    },
+    {
+      "from": "Inbox.md",
+      "target": ".trash/2026-12-01 120000 me/Projects/Alpha",
+      "expect": "missing"
+    }
+  ],
+  "backlinks": [
+    {
+      "path": "Projects/Alpha.md",
+      "expect": [
+        "Projects/Beta.md",
+        "Shared/Gamma.md"
+      ]
+    },
+    {
+      "path": "Projects/Beta.md",
+      "expect": [
+        "Projects/Alpha.md",
+        "Shared/Gamma.md",
+        "Shared/Plan.md"
+      ]
+    },
+    {
+      "path": "Archive/VISION.md",
+      "expect": [
+        "Archive/Index.md"
+      ]
+    },
+    {
+      "path": "Notes/Vision.md",
+      "expect": []
+    },
+    {
+      "path": "Shared/Gamma.md",
+      "expect": [
+        "Projects/Alpha.md"
+      ]
+    }
+  ],
+  "move": [
+    {
+      "name": "rename keeps labels, headings and the table separator",
+      "moves": {
+        "Projects/Alpha.md": "Projects/Alpha Prime.md"
+      },
+      "expect": {
+        "Projects/Beta.md": "Back to [[Alpha Prime]].\n\n| Link | Note |\n|---|---|\n| [[Alpha Prime\\|first]] | x |\n\n`[[Not A Link]]`\n",
+        "Shared/Gamma.md": "Links to [[Project A]], [[Alpha Prime#Goals]] and [[Projects/Beta.md]].\n"
+      }
+    },
+    {
+      "name": "a path link gets the new path",
+      "moves": {
+        "Shared/Gamma.md": "Archive/Gamma.md"
+      },
+      "expect": {
+        "Projects/Alpha.md": "---\naliases:\n  - Project A\n---\n# Alpha\n\nSee [[Beta]] and [[Archive/Gamma|the gamma note]].\n"
+      }
+    },
+    {
+      "name": "title links stay, path and Markdown links move, web links never change",
+      "moves": {
+        "Projects/Beta.md": "Archive/Beta.md"
+      },
+      "expect": {
+        "Shared/Gamma.md": "Links to [[Project A]], [[Alpha#Goals]] and [[Archive/Beta.md]].\n",
+        "Inbox.md": "Two of these: [[Vision]]. A folder: [[Projects]]. A path: [the beta doc](Archive/Beta.md). A site: [site](https://example.com/Projects/Beta.md).\n"
+      }
+    },
+    {
+      "name": "a folder that moves as a whole",
+      "moves": {
+        "Projects/Alpha.md": "Work/Projects/Alpha.md",
+        "Projects/Beta.md": "Work/Projects/Beta.md"
+      },
+      "expect": {
+        "Shared/Gamma.md": "Links to [[Project A]], [[Alpha#Goals]] and [[Work/Projects/Beta.md]].\n",
+        "Inbox.md": "Two of these: [[Vision]]. A folder: [[Work/Projects]]. A path: [the beta doc](Work/Projects/Beta.md). A site: [site](https://example.com/Projects/Beta.md).\n"
+      }
+    },
+    {
+      "name": "a moved file's own link to another moved file, keyed by its new path",
+      "moves": {
+        "Projects/Alpha.md": "Old/Alpha.md",
+        "Shared/Gamma.md": "Old/Gamma.md"
+      },
+      "expect": {
+        "Old/Alpha.md": "---\naliases:\n  - Project A\n---\n# Alpha\n\nSee [[Beta]] and [[Old/Gamma|the gamma note]].\n"
+      }
+    },
+    {
+      "name": "links that meant another note with the same title are left alone",
+      "moves": {
+        "Notes/Vision.md": "Notes/Vision 2027.md"
+      },
+      "expect": {}
+    },
+    {
+      "name": "a rename to a taken title pins the links that meant the other note, with \\| in a table row",
+      "moves": {
+        "Shared/Gamma.md": "Shared/Beta.md"
+      },
+      "expect": {
+        "Projects/Alpha.md": "---\naliases:\n  - Project A\n---\n# Alpha\n\nSee [[Beta]] and [[Shared/Beta|the gamma note]].\n",
+        "Shared/Plan.md": "| Step | Note |\n|---|---|\n| Read | [[Projects/Beta\\|Beta]] |\n"
+      }
+    },
+    {
+      "name": "a link the move makes ambiguous is pinned by path, keeping its heading and what it shows",
+      "moves": {
+        "Archive/Index.md": "Archive/Alpha.md"
+      },
+      "expect": {
+        "Shared/Gamma.md": "Links to [[Project A]], [[Projects/Alpha#Goals|Alpha#Goals]] and [[Projects/Beta.md]].\n"
+      }
+    },
+    {
+      "name": "an alias link the move makes ambiguous is pinned too",
+      "moves": {
+        "Notes/Vision.md": "Notes/Project A.md"
+      },
+      "expect": {
+        "Shared/Gamma.md": "Links to [[Projects/Alpha|Project A]], [[Alpha#Goals]] and [[Projects/Beta.md]].\n"
+      }
+    },
+    {
+      "name": "a moved note keeps meaning what it meant: its own link is pinned when the same folder now holds another",
+      "moves": {
+        "Archive/Index.md": "Notes/Index.md"
+      },
+      "expect": {
+        "Notes/Index.md": "Same folder: [[Archive/VISION|Vision]]. Gone: [[Missing Note]].\n"
+      }
+    }
+  ]
+}
